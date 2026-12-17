@@ -1,0 +1,17 @@
+# Dependencies / local tooling (none required at runtime)
+node_modules/
+.pnpm-store/
+
+# Build / packaging artifacts
+dist/
+*.tgz
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

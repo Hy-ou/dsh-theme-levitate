@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="lvIconGrad" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e5efff"/>
+      <stop offset="1" stop-color="#6f9af0"/>
+    </linearGradient>
+    <mask id="lvIconHole">
+      <rect width="36" height="36" fill="#ffffff"/>
+      <rect x="15.4" y="15.4" width="5.2" height="5.2" rx="1.4" transform="rotate(45 18 18)" fill="#000000"/>
+    </mask>
+  </defs>
+  <rect x="11.1" y="11.1" width="13.8" height="13.8" rx="3.5" transform="rotate(45 18 18)" fill="url(#lvIconGrad)" mask="url(#lvIconHole)"/>
+  <circle cx="18" cy="4.4" r="1.7" fill="#ffffff"/>
+</svg>

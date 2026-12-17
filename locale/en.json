@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LEVITATE — Deep space breathing glass theme",
+    "description": "Turns DSH into a smoke-glass shell inspired by the deep-space welcome reference: a near-black ground with a slow blue/teal horizon glow while halftone particles drift across the whole screen in wandering soft spheres and dissolving cloud bands. The sidebar, assistant message cards, user bubbles, header, composer, menus and dialogs share a translucent frosted finish, with cobalt-gradient primary actions. The floating LEVITATE pill at the bottom-right opens live tuning: Deep Night / Paper Light theme tiles, three rhythm previews, a motion freeze switch, and sliders for breathing speed (0.4–2.0×), glow reach (60–150%), blue depth (50–140%) and dot visibility (0–150%), plus reset and copy-as-JSON. Shortcuts: C toggles the panel, T flips light/dark, 1/2/3 preview a rhythm and Esc closes. The color scheme preference is stored in DSH Appearance settings and tuning values stay in local browser storage. Disabling the plugin restores the original DSH surfaces and tokens.",
+    "detail": "docs/DETAIL.md"
+  }
+}

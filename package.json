@@ -1,0 +1,68 @@
+{
+  "name": "@local/dsh-theme-levitate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LEVITATE 深空呼吸毛玻璃主题插件 for DeepSeek Harness (DSH): drifting halftone particles, frosted-glass chrome and a live tuner panel.",
+  "license": "MIT",
+  "author": "Hy-ou",
+  "homepage": "https://github.com/Hy-ou/dsh-theme-levitate#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hy-ou/dsh-theme-levitate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hy-ou/dsh-theme-levitate/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "glassmorphism",
+    "webgl",
+    "desktop"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "previews",
+    "icon.svg",
+    "src",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}

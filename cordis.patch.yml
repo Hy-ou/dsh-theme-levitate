@@ -1,0 +1,4 @@
+- insert:
+    - id: levitate-theme
+      name: '@local/dsh-theme-levitate'
+      config: {}
