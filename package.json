@@ -37,6 +37,8 @@
     "locale/*.json",
     "docs",
     "previews",
+    "assets",
+    "screenshots.json",
     "icon.svg",
     "src",
     "scripts",
