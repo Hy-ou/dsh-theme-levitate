@@ -532,6 +532,9 @@ window.__ModuleLoader__.load({
       var panelRef = React.useRef(null);
       var closeRef = React.useRef(null);
       var engineRef = React.useRef(null);
+      var layerRef = React.useRef(null);
+      var sheenRafRef = React.useRef(0);
+      var sheenPendingRef = React.useRef(null);
       var toastTimer = React.useRef(0);
       var cfgRef = React.useRef(cfg); cfgRef.current = cfg;
       var schemeRef = React.useRef(scheme); schemeRef.current = scheme;
@@ -592,6 +595,14 @@ window.__ModuleLoader__.load({
 
       React.useEffect(function () {
         return function () { if (toastTimer.current) clearTimeout(toastTimer.current); };
+      }, []);
+
+      React.useEffect(function () {
+        return function () {
+          if (sheenRafRef.current) cancelAnimationFrame(sheenRafRef.current);
+          sheenRafRef.current = 0;
+          sheenPendingRef.current = null;
+        };
       }, []);
 
       React.useEffect(function () {
@@ -702,6 +713,60 @@ window.__ModuleLoader__.load({
       function resetConfig() {
         setCfg(sanitizeConfig(null));
         showToast(t('toastReset'));
+      }
+
+      /* Pointer sheen: rAF-throttled CSS variables; never triggers a React render. */
+      function clearSheen(keepPanel, keepTile) {
+        var layer = layerRef.current;
+        if (!layer) return;
+        var lit = layer.querySelectorAll('[data-lv-sheen="on"]');
+        for (var i = 0; i < lit.length; i++) {
+          if (lit[i] !== keepPanel && lit[i] !== keepTile) lit[i].removeAttribute('data-lv-sheen');
+        }
+      }
+      function handleSheenMove(event) {
+        if (event.pointerType === 'touch') {
+          sheenPendingRef.current = null;
+          clearSheen(null, null);
+          return;
+        }
+        var root = layerRef.current;
+        var origin = event.target;
+        if (!root || !origin || !origin.closest) return;
+        var panelEl = origin.closest('.lv-panel');
+        var tileEl = origin.closest('.lv-theme-tile');
+        if (!panelEl && !tileEl) {
+          sheenPendingRef.current = null;
+          clearSheen(null, null);
+          return;
+        }
+        sheenPendingRef.current = { panelEl: panelEl, tileEl: tileEl, x: event.clientX, y: event.clientY };
+        if (sheenRafRef.current) return;
+        sheenRafRef.current = requestAnimationFrame(function () {
+          sheenRafRef.current = 0;
+          var pending = sheenPendingRef.current;
+          sheenPendingRef.current = null;
+          var layer = layerRef.current;
+          if (!pending || !layer) return;
+          clearSheen(pending.panelEl, pending.tileEl);
+          function place(el) {
+            if (!el || !el.isConnected) return;
+            var rect = el.getBoundingClientRect();
+            el.style.setProperty('--lv-sheen-x', (pending.x - rect.left).toFixed(1) + 'px');
+            el.style.setProperty('--lv-sheen-y', (pending.y - rect.top).toFixed(1) + 'px');
+            el.setAttribute('data-lv-sheen', 'on');
+          }
+          place(pending.panelEl);
+          if (pending.tileEl !== pending.panelEl) place(pending.tileEl);
+        });
+      }
+      function handleSheenLeave() {
+        sheenPendingRef.current = null;
+        if (sheenRafRef.current) {
+          cancelAnimationFrame(sheenRafRef.current);
+          sheenRafRef.current = 0;
+        }
+        clearSheen(null, null);
       }
 
       var rhythmHintKey = cfg.energy === 'thinking' ? 'thinkingHint' : cfg.energy === 'generating' ? 'generatingHint' : 'idleHint';
@@ -847,8 +912,11 @@ window.__ModuleLoader__.load({
         styleNode,
         h(Portal, null,
           h('div', {
+            ref: layerRef,
             className: 'lv-layer', 'data-lv-theme': scheme,
-            'data-lv-motion': cfg.motion ? 'on' : 'off', 'data-lv-energy': cfg.energy
+            'data-lv-motion': cfg.motion ? 'on' : 'off', 'data-lv-energy': cfg.energy,
+            onPointerMove: handleSheenMove, onPointerLeave: handleSheenLeave, onPointerCancel: handleSheenLeave,
+            onScrollCapture: handleSheenLeave
           }, backdrop, fab, panel, toastNode)
         )
       );

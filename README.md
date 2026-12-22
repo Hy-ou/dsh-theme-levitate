@@ -9,19 +9,28 @@
 LEVITATE 把 DSH Desktop / Web 的界面换成一整套会“呼吸”的深空玻璃主题。它不是一张静态壁纸：背景由 WebGL1 驱动，侧栏、消息、输入框与菜单都使用带高光与描边的烟色毛玻璃，右下角的 **LEVITATE** 悬浮胶囊可以随时打开主题配置面板。
 
 <p align="center">
-  <img src="previews/concept-deep-night.png" alt="LEVITATE 深空极夜设计预览" width="49%">
-  <img src="previews/concept-paper-light.png" alt="LEVITATE 雾白微光设计预览" width="49%">
+  <img src="previews/hero-deep-night.png" alt="LEVITATE 深空极夜 · DSH Desktop 实机全窗口" width="100%">
 </p>
 
-> 上图为设计原型（Concept v0.3）的欢迎页效果，用于展示设计语言；插件在 DSH 中的实际界面见下方实机截图。
+<p align="center">
+  <img src="previews/hero-paper-light.png" alt="LEVITATE 雾白微光 · DSH Desktop 实机全窗口" width="100%">
+</p>
+
+> 上图为 DSH Desktop `0.3.0-rc.2` 的实机界面（深空极夜 / 雾白微光），不是设计概念图。截图在 3840×2088 视口采集后等比例缩至 1920×1044；侧栏中的工作区、会话列表、同步提示和底部账号区域，以及输入框上方的工作区名称，均已做高斯模糊脱敏。
 
 ## 实机效果
 
-| 侧栏与新会话按钮（实机） | 深空极夜配置面板（实机） | 雾白微光配置面板（实机） |
-| --- | --- | --- |
-| ![侧栏与新会话按钮](previews/plugin-sidebar.png) | ![深空极夜配置面板](previews/plugin-tuner-deep-night.png) | ![雾白微光配置面板](previews/plugin-tuner-paper-light.png) |
+<p align="center">
+  <img src="previews/plugin-tuner-deep-night.png" alt="深空极夜 · 主题配置面板实机细节" width="42%">
+  &nbsp;&nbsp;
+  <img src="previews/plugin-tuner-paper-light.png" alt="雾白微光 · 主题配置面板实机细节" width="42%">
+</p>
 
-> 实机截图来自 DSH Desktop `0.3.0-rc.2`、3840×2160 桌面环境，仅截取公共 UI 区域（侧栏上段与配置面板），不包含个人工作区或会话内容。面板截图右上角的小型网速浮窗是外部工具的叠加，与插件无关。
+<p align="center">
+  <img src="previews/plugin-welcome.png" alt="深空极夜 · 新会话欢迎页与输入框实机局部" width="100%">
+</p>
+
+> 细节图来自同一组实机截图，按原始物理像素裁切，未做放大或锐化；高斯模糊仅用于隐私脱敏。
 
 ## 特性
 
@@ -35,6 +44,8 @@ LEVITATE 把 DSH Desktop / Web 的界面换成一整套会“呼吸”的深空�
   - 切换直接写入 DSH 外观主题偏好（`ctx.theme.setTheme`），与 DSH 当前激活的明暗主题同步。
 - **烟色毛玻璃外壳**
   - 侧栏使用 `blur(40px)` 渐变玻璃；助手消息为独立玻璃卡片；用户气泡、输入框、会话顶栏、菜单、弹窗与设置面板统一玻璃质感，带内高光、细描边与柔和投影。
+  - 面板与主题瓦片叠加暖白到冷青的渐变折光边、内外冷暖返光与轻微色散边缘；面板底色更通透，但保留 DOM 毛玻璃与文字清晰度。
+  - 配置面板与主题瓦片支持跟随鼠标/触控笔的柔和折射光；位置直接写入 CSS 变量，不触发 React 重渲染，触摸输入不启用，指针离开或面板滚动后自动淡出。
   - 主动作、标签与提示采用钴蓝渐变；不使用外部图片、字体或网络请求。
 - **实时主题配置面板**
   - 右下角 **LEVITATE** 悬浮胶囊（或按 `C`）打开；支持主题切换、三档节律预览、动态呼吸开关、四个实时滑杆、恢复默认参数与复制 JSON 配置。
@@ -135,7 +146,7 @@ dsh-theme-levitate/
 ├─ scripts/build.mjs        # 将 CSS 内联进 Client，输出 client.js
 ├─ locale/{zh,en}.json      # 插件管理元数据（标题/描述/详情页）
 ├─ docs/                    # 插件详情页（DETAIL.*.md 与 preview.svg）
-├─ previews/                # README 预览图（概念图 + 实机截图）
+├─ previews/                # README 实机截图与局部细节图（已脱敏）
 ├─ icon.svg                 # 插件图标
 ├─ README.md
 ├─ CHANGELOG.md
@@ -157,11 +168,11 @@ node --check client.js
 
 ### 设计沿革
 
-本插件的视觉语言来自同仓库外的设计原型 **LEVITATE Concept 03 · Deep Space**：近黑底、蓝青渐变、半调粒子、居中极简构图与可调校面板。插件在其 Shader 与配置模型基础上，重新适配了 DSH 的真实外壳、Token 系统与交互组件；`previews/concept-*.png` 为原型效果图，`previews/plugin-*.png` 为插件在 DSH 中的实拍裁剪。
+本插件的视觉语言来自同仓库外的设计原型 **LEVITATE Concept 03 · Deep Space**：近黑底、蓝青渐变、半调粒子、居中极简构图与可调校面板。插件在其 Shader 与配置模型基础上，重新适配了 DSH 的真实外壳、Token 系统与交互组件。README 不再使用概念效果图作为宣传预览，`previews/` 仅保留脱敏后的 DSH 实机截图与局部细节图。
 
 ## English
 
-LEVITATE is a deep-space breathing glass theme plugin for **DeepSeek Harness (DSH)**. It brings a near-black `#070708` palette, a breathing blue/teal horizon glow, full-screen drifting halftone particles (WebGL1, with CSS fallback), frosted-glass chrome across sidebar/messages/composer/menus, and a live tuner panel with Deep Night / Paper Light themes, three visual rhythm previews, four sliders, reset and copy-as-JSON.
+LEVITATE is a deep-space breathing glass theme plugin for **DeepSeek Harness (DSH)**. It brings a near-black `#070708` palette, a breathing blue/teal horizon glow, full-screen drifting halftone particles (WebGL1, with CSS fallback), frosted-glass chrome across sidebar/messages/composer/menus, and a live tuner panel with Deep Night / Paper Light themes, three visual rhythm previews, four sliders, reset and copy-as-JSON. Glass surfaces add a subtle warm-to-cool gradient rim, edge dispersion and a pointer-following sheen on the tuner panel and theme tiles. All README previews are real DSH Desktop screenshots; workspace names, session lists and account details are blurred for privacy.
 
 Tested on DSH Desktop `0.3.0-rc.2` (Windows). Install by downloading the latest release zip, unzipping it to a permanent folder, and installing that folder as a local bundle from DSH's plugin manager (or asking the DSH assistant to run `install_bundle` on the absolute path). Requires no npm dependencies; the built `client.js` is committed. MIT licensed.
 
