@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-theme-levitate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "LEVITATE 深空呼吸毛玻璃主题插件 for DeepSeek Harness (DSH): drifting halftone particles, frosted-glass chrome and a live tuner panel.",
   "license": "MIT",
@@ -65,6 +65,6 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.4"
   }
 }

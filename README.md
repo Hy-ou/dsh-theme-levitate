@@ -1,12 +1,14 @@
 # LEVITATE · 深空呼吸毛玻璃主题
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2f6df0.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%5E0.3.0--rc.2-070708.svg)](#安装)
+[![DSH](https://img.shields.io/badge/DSH-%5E0.3.0--rc.4-070708.svg)](#安装)
 [![WebGL1](https://img.shields.io/badge/WebGL1-推荐%20%C2%B7%20可回退-4588fc.svg)](#兼容性与已知限制)
 
 > 为 **DeepSeek Harness（DSH）** 打造的深空极简主题插件：近黑底色、底部蓝青渐变呼吸、全屏缓慢游走的半调粒子，以及通透的烟色毛玻璃外壳。
 
 LEVITATE 把 DSH Desktop / Web 的界面换成一整套会“呼吸”的深空玻璃主题。它不是一张静态壁纸：背景由 WebGL1 驱动，侧栏、消息、输入框与菜单都使用带高光与描边的烟色毛玻璃，右下角的 **LEVITATE** 悬浮胶囊可以随时打开主题配置面板。
+
+> **当前适配版本：DSH `0.3.0-rc.4`**（`engines.dsh: ^0.3.0-rc.4`）。版本要求、兼容声明与 `package.json` 已同步到 `0.3.0-rc.4`；下方截图采集自 `0.3.0-rc.2`。
 
 <p align="center">
   <img src="previews/hero-deep-night.png" alt="LEVITATE 深空极夜 · DSH Desktop 实机全窗口" width="100%">
@@ -78,13 +80,13 @@ LEVITATE 把 DSH Desktop / Web 的界面换成一整套会“呼吸”的深空�
 
 ### 环境要求
 
-- DSH: `0.3.0-rc.2` 或兼容的 `0.3.x`（`engines.dsh: ^0.3.0-rc.2`）。本版在 DSH Desktop `0.3.0-rc.2` 上完成实机验证。
+- DSH: `0.3.0-rc.4` 或兼容的 `0.3.x`（`engines.dsh: ^0.3.0-rc.4`）。当前源码已按 DSH Desktop `0.3.0-rc.4` 的客户端资源核对。
 - 建议开启 WebGL1 以获得完整动态粒子；不可用时自动回退到静态 CSS 背景。
 - 无需 `npm install`：构建产物 `client.js` 已包含在仓库与发布压缩包中。
 
 ### 方式一：下载 Release（推荐普通用户）
 
-1. 打开 [Releases](https://github.com/Hy-ou/dsh-theme-levitate/releases/latest)，下载最新附件 `dsh-theme-levitate-0.1.0.zip`。
+1. 打开 [Releases](https://github.com/Hy-ou/dsh-theme-levitate/releases/latest)，下载最新附件 `dsh-theme-levitate-0.2.0.zip`。
 2. 解压到一个**长期保留的位置**，得到 `dsh-theme-levitate` 文件夹。请勿在安装后删除或移动它，DSH 的本地 bundle 链接会继续读取该目录。
 3. 在 DSH Desktop 侧栏打开「插件」，选择安装本地 bundle / 本地插件，指向解压后的 `dsh-theme-levitate` 文件夹并启用。
    - 若当前界面没有明显的本地安装入口，可以直接在 DSH 对话里让助手执行：
@@ -125,8 +127,8 @@ node scripts/build.mjs
 ## 兼容性与已知限制
 
 1. **节律为视觉预览**：三档节律只改变背景能量与粒子表现，当前版本**未接入真实会话的思考/生成状态**；节律选择会随参数保存，恢复默认后回到「空闲呼吸」。
-2. **DSH 版本耦合**：少量外壳与消息玻璃样式使用 DSH `0.3.0-rc.2` 的 CSS Modules 哈希名前缀；未来 DSH 升级若改变类名，这些外壳材质可能部分回退为默认，但基于 Token 的整体配色仍会生效。欢迎提交 Issue / PR 更新选择器。
-3. **未测试平台**：目前仅在 Windows 上的 DSH Desktop `0.3.0-rc.2` 实测；macOS、Linux 与 Web 端的布局与玻璃效果尚未逐一验证。其它 DSH 版本也不保证完全兼容。
+2. **DSH 版本耦合**：少量外壳与消息玻璃样式使用 DSH CSS Modules 哈希类名；当前已确认项目使用的 39 个哈希选择器仍存在于 `0.3.0-rc.4` 客户端。未来 DSH 升级若改变类名，这些外壳材质可能部分回退为默认，但基于 Token 的整体配色仍会生效。欢迎提交 Issue / PR 更新选择器。
+3. **未测试平台**：当前适配与核对基线为 Windows 上的 DSH Desktop `0.3.0-rc.4`；macOS、Linux 与 Web 端的布局与玻璃效果尚未逐一验证。其它 DSH 版本不保证完全兼容。
 4. **配置导入**：`复制 JSON` 仅用于备份/分享当前参数；本版面板中没有“粘贴导入”按钮，可在开发者工具中写入 `localStorage['dsh-theme-levitate:config:v1']` 后刷新恢复。
 5. **无 WebGL 回退**：背景会变为静态 CSS 渐变 + 点阵（粒子不移动），配置面板仍可用。
 6. **小高度窗口**：面板会在内部滚动以保留底部按钮与快捷键提示；极窄窗口下快捷键提示可能折行/省略。
@@ -172,9 +174,9 @@ node --check client.js
 
 ## English
 
-LEVITATE is a deep-space breathing glass theme plugin for **DeepSeek Harness (DSH)**. It brings a near-black `#070708` palette, a breathing blue/teal horizon glow, full-screen drifting halftone particles (WebGL1, with CSS fallback), frosted-glass chrome across sidebar/messages/composer/menus, and a live tuner panel with Deep Night / Paper Light themes, three visual rhythm previews, four sliders, reset and copy-as-JSON. Glass surfaces add a subtle warm-to-cool gradient rim, edge dispersion and a pointer-following sheen on the tuner panel and theme tiles. All README previews are real DSH Desktop screenshots; workspace names, session lists and account details are blurred for privacy.
+LEVITATE is a deep-space breathing glass theme plugin for **DeepSeek Harness (DSH)**. It brings a near-black `#070708` palette, a breathing blue/teal horizon glow, full-screen drifting halftone particles (WebGL1, with CSS fallback), frosted-glass chrome across sidebar/messages/composer/menus, and a live tuner panel with Deep Night / Paper Light themes, three visual rhythm previews, four sliders, reset and copy-as-JSON. Glass surfaces add a subtle warm-to-cool gradient rim, edge dispersion and a pointer-following sheen on the tuner panel and theme tiles. Current target: **DSH `0.3.0-rc.4`** (`engines.dsh: ^0.3.0-rc.4`). All README previews are real DSH Desktop screenshots; workspace names, session lists and account details are blurred for privacy.
 
-Tested on DSH Desktop `0.3.0-rc.2` (Windows). Install by downloading the latest release zip, unzipping it to a permanent folder, and installing that folder as a local bundle from DSH's plugin manager (or asking the DSH assistant to run `install_bundle` on the absolute path). Requires no npm dependencies; the built `client.js` is committed. MIT licensed.
+Adapted to DSH Desktop `0.3.0-rc.4` (Windows); README screenshots were captured on `0.3.0-rc.2`. Install by downloading the latest release zip, unzipping it to a permanent folder, and installing that folder as a local bundle from DSH's plugin manager (or asking the DSH assistant to run `install_bundle` on the absolute path). Requires no npm dependencies; the built `client.js` is committed. MIT licensed.
 
 ## License
 
